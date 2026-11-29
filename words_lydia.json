@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "childName": "Lydia",
+    "grade": "Primary 5",
+    "title": "Dictation Adventure",
+    "holidays": ["2026-01-01", "2026-01-02"]
+  },
+  "items": [
+    {
+      "id": 1,
+      "date": "2026-12-02",
+      "source": "WP",
+      "page": "p.1",
+      "language": "en",
+      "type": "word",
+      "text": "example",
+      "english": "",
+      "hint": "Replace this example item with Lydia's real dictation words.",
+      "audio": ""
+    }
+  ]
+}

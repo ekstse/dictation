@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <title>Dictation Adventure</title>
@@ -12,52 +12,63 @@
     --bg1:#ffe6f0; --bg2:#e6f0ff; --card:#ffffff; --ink:#333; --soft:#888;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
-  body{margin:0; font-family:-apple-system,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
-    background:linear-gradient(135deg,var(--bg1),var(--bg2)); min-height:100vh;
-    color:var(--ink); display:flex; justify-content:center;}
-  .app{width:100%; max-width:760px; padding:18px; display:flex; flex-direction:column; gap:16px;}
-  .card{background:var(--card); border-radius:22px; padding:20px; box-shadow:0 10px 30px rgba(0,0,0,.08);}
-  h1{margin:0; font-size:26px; text-align:center;
+  html,body{margin:0; height:100%;}
+  body{
+    font-family:-apple-system,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+    background:linear-gradient(135deg,var(--bg1),var(--bg2)); min-height:100dvh;
+    color:var(--ink); display:flex; justify-content:center;
+    padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+  .app{width:100%; max-width:760px; padding:12px; display:flex; flex-direction:column; gap:10px;}
+  .card{background:var(--card); border-radius:20px; padding:14px;
+    box-shadow:0 8px 24px rgba(0,0,0,.08);}
+  h1{margin:0; font-size:24px; text-align:center;
     background:linear-gradient(90deg,var(--pink),var(--purple));
     -webkit-background-clip:text; background-clip:text; color:transparent;}
-  .sub{text-align:center; color:var(--soft); margin-top:4px;}
-  .row{display:flex; gap:10px; flex-wrap:wrap; justify-content:center;}
-  .pill{border:2px solid #eee; background:#fff; padding:10px 16px; border-radius:999px;
-    font-size:16px; cursor:pointer; transition:.15s;}
+  .sub{text-align:center; color:var(--soft); margin-top:2px; font-size:15px;}
+  .row{display:flex; gap:8px; flex-wrap:wrap; justify-content:center; align-items:center;}
+  .pill{border:2px solid #eee; background:#fff; padding:8px 14px; border-radius:999px;
+    font-size:15px; cursor:pointer; transition:.15s; white-space:nowrap;}
   .pill.active{border-color:var(--pink); background:#fff0f6; color:var(--pink); font-weight:700;}
-  .label{font-size:13px; color:var(--soft); margin:14px 0 6px; text-align:center;}
-  button{font-family:inherit; cursor:pointer; border:none; border-radius:16px;
-    padding:14px 22px; font-size:18px; font-weight:700; color:#fff;
+  .label{font-size:12px; color:var(--soft); margin:10px 0 4px; text-align:center;}
+  button{font-family:inherit; cursor:pointer; border:none; border-radius:14px;
+    padding:11px 18px; font-size:16px; font-weight:700; color:#fff;
     background:linear-gradient(90deg,var(--pink),var(--purple));}
   button:active{transform:scale(.97);}
   button.ghost{background:#fff; color:var(--purple); border:2px solid #eee;}
-  button.small{padding:10px 14px; font-size:15px; border-radius:12px;}
+  button.small{padding:8px 12px; font-size:14px; border-radius:12px;}
   .big{width:100%;}
-  .stage{display:flex; flex-direction:column; align-items:center; gap:16px; text-align:center;}
+  .stage{display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center;}
   .badge{display:inline-flex; gap:8px; align-items:center; font-size:13px; color:var(--soft);}
-  .lang-tag{padding:3px 10px; border-radius:8px; font-size:12px; font-weight:700; color:#fff;}
+  .lang-tag{padding:2px 9px; border-radius:8px; font-size:12px; font-weight:700; color:#fff;}
+  .src-tag{padding:2px 9px; border-radius:8px; font-size:12px; font-weight:700; background:#eef;}
   .lang-zh{background:var(--pink);} .lang-en{background:var(--blue);}
-  .prompt{min-height:64px; font-size:26px; font-weight:700; display:flex;
-    align-items:center; justify-content:center; flex-wrap:wrap; gap:12px;}
-  .answer-input{width:100%; text-align:center; font-size:24px; padding:16px;
-    border:3px solid #eee; border-radius:16px; outline:none;}
+  .prompt{min-height:40px; font-size:24px; font-weight:700; display:flex;
+    align-items:center; justify-content:center; flex-wrap:wrap; gap:10px;}
+  .answer-input{width:100%; text-align:center; font-size:22px; padding:12px;
+    border:3px solid #eee; border-radius:14px; outline:none;}
   .answer-input:focus{border-color:var(--purple);}
-  .answer-input.zh{font-size:30px;}
-  .feedback{min-height:44px; font-size:20px; font-weight:700;}
+  .answer-input.zh{font-size:26px;}
+  .feedback{min-height:20px; font-size:17px; font-weight:700;}
   .correct{color:var(--green);} .wrong{color:#ff4d6d;}
-  .answer-reveal{font-size:30px; letter-spacing:2px; color:var(--purple);}
-  .hint-box{background:#fff7e6; border:2px dashed #ffd591; border-radius:14px;
-    padding:14px; font-size:17px; width:100%;}
-  .progress{width:100%; height:14px; background:#eee; border-radius:999px; overflow:hidden;}
+  .answer-reveal{font-size:26px; letter-spacing:2px; color:var(--purple);}
+  .hint-box{background:#fff7e6; border:2px dashed #ffd591; border-radius:12px;
+    padding:10px; font-size:15px; width:100%;}
+  .progress{width:100%; height:12px; background:#eee; border-radius:999px; overflow:hidden;}
   .progress > div{height:100%; background:linear-gradient(90deg,var(--green),#7ed957); transition:.3s;}
-  .stat{text-align:center; font-size:15px; color:var(--soft);}
-  .emoji{font-size:80px; line-height:1;}
+  .stat{text-align:center; font-size:14px; color:var(--soft);}
+  .emoji{font-size:64px; line-height:1;}
   .center{text-align:center;}
-  .muted{color:var(--soft); font-size:14px;}
-  .load-err{color:#ff4d6d; text-align:center; font-weight:700;}
-  input[type=date], select{font-size:16px; padding:10px; border-radius:12px;
-    border:2px solid #eee; flex:1; min-width:120px;}
-  @media(max-width:520px){ .prompt{font-size:22px;} .answer-reveal{font-size:24px;} }
+  .muted{color:var(--soft); font-size:13px;}
+  .load-err{color:#ff4d6d; text-align:center; font-weight:700; font-size:14px;}
+  select{font-size:15px; padding:8px; border-radius:10px; border:2px solid #eee; max-width:100%;}
+  /* dictionary list */
+  .dict-item{display:flex; justify-content:space-between; gap:10px; padding:8px 4px;
+    border-bottom:1px solid #f0f0f0; align-items:center;}
+  .dict-word{font-size:18px; font-weight:700;}
+  .dict-meta{font-size:12px; color:var(--soft); text-align:right; white-space:nowrap;}
+  .dict-scroll{max-height:52dvh; overflow:auto;}
+  @media(max-width:520px){ .prompt{font-size:20px;} .answer-reveal{font-size:22px;} }
 </style>
 </head>
 <body>
@@ -68,6 +79,12 @@
     <div class="card">
       <h1 id="gameTitle">🎈 Dictation Adventure</h1>
       <div class="sub" id="welcome">Let's practise together!</div>
+
+      <div class="label">Choose the child's file</div>
+      <div class="row" id="childRow">
+        <div class="pill active" data-file="words.json">🌸 Crystal · P3</div>
+        <div class="pill" data-file="words_lydia.json">🌟 Lydia · P5</div>
+      </div>
 
       <div class="label">Choose what to practise</div>
       <div class="row" id="langRow">
@@ -86,32 +103,25 @@
         <div class="pill" data-mode="read" style="flex:1">👀 Read &amp; Type</div>
       </div>
 
-      <div class="label">Voice (choose a voice)</div>
-      <div class="row">
-        <select id="voiceSelect" style="flex:1;"></select>
-      </div>
-      <div class="row" style="margin-top:6px;">
-        <button class="ghost small" id="voiceTestBtn">🔊 Test voice</button>
-        <span class="muted" id="voiceInfo"></span>
-      </div>
-
-      <div class="label">Date range (shows items added by date)</div>
-      <div class="row">
-        <input type="date" id="fromDate" title="From date">
-        <input type="date" id="toDate" title="To date">
-      </div>
-
-      <div class="row" style="margin-top:16px;">
+      <div class="row" style="margin-top:12px;">
         <button class="big" id="startBtn">Start ✨</button>
-        <button class="ghost small" id="loadBtn">🔄 Reload data</button>
+        <button class="ghost small" id="dictBtn">📖 Dictionary</button>
+        <button class="ghost small" id="loadBtn">🔄 Reload</button>
       </div>
-      <div id="loadMsg" style="margin-top:10px;"></div>
-      <div id="availableMsg" class="stat" style="margin-top:8px;"></div>
+      <div id="loadMsg" style="margin-top:8px;"></div>
+      <div id="availableMsg" class="stat" style="margin-top:6px;"></div>
     </div>
+  </section>
 
-    <p class="muted center" style="margin-top:12px;">
-      Tip: add new words/sentences in <b>words.json</b> anytime — no programming needed.
-    </p>
+  <!-- ===== DICTIONARY LIST SCREEN ===== -->
+  <section id="dictionary" style="display:none;">
+    <div class="card">
+      <div class="badge" style="justify-content:space-between; width:100%;">
+        <span id="dictTitle" style="font-weight:700;">📖 Dictionary</span>
+        <button class="ghost small" id="dictBackBtn">⤺ Menu</button>
+      </div>
+      <div id="dictScroll" class="dict-scroll"></div>
+    </div>
   </section>
 
   <!-- ===== QUIZ SCREEN ===== -->
@@ -127,18 +137,20 @@
 
       <div class="stage">
         <div class="badge">
+          <span id="srcTag" class="src-tag">WP</span>
+          <span id="pageTag" class="muted"></span>
           <span id="langTag" class="lang-tag lang-en">EN</span>
-          <span id="typeTag" class="muted">word</span>
         </div>
 
         <div class="prompt" id="promptArea">
-          <button class="ghost small" id="speakBtn">🔊 Read</button>
+          <button class="ghost small" id="speakBtn">🔊</button>
           <span id="promptText" class="muted">Loading…</span>
         </div>
 
         <input class="answer-input" id="answerInput"
                type="text" autocomplete="off" autocapitalize="off"
                autocorrect="off" spellcheck="false"
+               enterkeyhint="done"
                placeholder="Type your answer here…" />
 
         <div class="feedback" id="feedback"></div>
@@ -151,6 +163,11 @@
           <button id="checkBtn">Check ✔</button>
           <button class="ghost small" id="nextBtn" style="display:none;">Next ➜</button>
         </div>
+
+        <div class="row" style="width:100%; margin-top:2px;">
+          <span class="muted">Voice:</span>
+          <select id="voiceSelectQuiz"></select>
+        </div>
       </div>
     </div>
   </section>
@@ -160,10 +177,10 @@
     <div class="card center">
       <div class="emoji" id="resultEmoji">🎉</div>
       <h1 id="resultTitle">Well done!</h1>
-      <div class="stat" id="resultScore" style="font-size:22px; color:var(--purple); margin:8px 0;">
+      <div class="stat" id="resultScore" style="font-size:20px; color:var(--purple); margin:6px 0;">
         You scored 0 / 0
       </div>
-      <div id="mistakeList" style="text-align:left; margin:12px 0;"></div>
+      <div id="mistakeList" style="text-align:left; margin:8px 0;"></div>
       <div class="row" style="justify-content:center;">
         <button id="againBtn">Play again 🔁</button>
         <button class="ghost small" id="menuBtn">Menu</button>
@@ -176,34 +193,34 @@
 <script>
 /* =========================================================
    Dictation Adventure
-   The parent only edits words.json. This file has no content.
+   - Per-child data files (words.json = Crystal P3, words_lydia.json = Lydia P5)
+   - Sources/pages come from the JSON. Parent edits JSON only.
    ========================================================= */
-const DATA_URL = "words.json";   // the file you edit to add content
+// The child's file is chosen in the menu; this is the starting default.
+let DATA_URL = "words.json";
 
 const state = {
   allItems: [],
   session: [],
   idx: 0,
   score: 0,
-  mode: "listen",     // listen = show pinyin/speak, read = show the word
+  mode: "listen",
   lang: "en",
   source: "all",
   mistakes: []
 };
 
-/* ---------- Voice setup (prefers a female / higher voice) ---------- */
-// Default voice: Karen (Australian English). Fall back to other female voices.
+/* ---------- Voice setup (default: Karen en-AU) ---------- */
 const DEFAULT_VOICE_NAME = "karen";
 const DEFAULT_VOICE_LANG = "en-AU";
 const VOICE_PREF = ["karen", "victoria", "samantha", "tessa", "moira", "zoe", "amelie", "fiona", "female", "woman", "girl"];
-const FEMALE_HINTS = ["female", "woman", "girl"];
 let voices = [];
 let selectedVoice = null;
 
 function loadVoices(){
   voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
-  selectedVoice = chooseBestVoice();
-  buildVoiceList();
+  if(!selectedVoice) selectedVoice = chooseBestVoice();
+  buildVoiceList(document.getElementById("voiceSelectQuiz"));
 }
 function isDefaultVoice(v){
   if(!v) return false;
@@ -213,34 +230,24 @@ function isDefaultVoice(v){
 }
 function chooseBestVoice(){
   if(!voices.length) return null;
-  // 1) the exact default voice: Karen (en-AU)
-  let v = voices.find(isDefaultVoice);
+  let v = voices.find(isDefaultVoice);          // 1) Karen (en-AU)
   if(v) return v;
-  // 2) by preferred name
-  for(const name of VOICE_PREF){
+  for(const name of VOICE_PREF){                // 2) other female voices
     v = voices.find(x => x.name.toLowerCase().includes(name));
     if(v) return v;
   }
-  // 3) an English voice
-  v = voices.find(x => /en/i.test(x.lang));
+  v = voices.find(x => /en/i.test(x.lang));     // 3) any English voice
   if(v) return v;
   return voices[0];
 }
-function buildVoiceList(){
-  const sel = document.getElementById("voiceSelect");
+function buildVoiceList(sel){
   if(!sel) return;
   let defaultIdx = voices.findIndex(isDefaultVoice);
   sel.innerHTML = voices.map((x,i) =>
     '<option value="'+i+'"'+(i===defaultIdx ? ' selected' : '')+'>'+ x.name +
-    (isDefaultVoice(x) ? " ⭐" : "") +
-    "  (" + x.lang + ")</option>").join("");
-  sel.onchange = ()=>{ selectedVoice = voices[Number(sel.value)]; updateVoiceInfo(); };
-  updateVoiceInfo();
-}
-function updateVoiceInfo(){
-  const info = document.getElementById("voiceInfo");
-  if(!info) return;
-  info.textContent = selectedVoice ? ("▶ using: " + selectedVoice.name) : "";
+    (isDefaultVoice(x) ? " ⭐" : "") + "  (" + x.lang + ")</option>").join("");
+  sel.onchange = ()=>{ selectedVoice = voices[Number(sel.value)]; };
+  sel.value = String(Math.max(0, defaultIdx));
 }
 if(window.speechSynthesis){
   window.speechSynthesis.onvoiceschanged = loadVoices;
@@ -251,52 +258,53 @@ function speak(text, lang){
   try{
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = (lang === "zh") ? "zh-CN" : "en-US";
+    u.lang = (lang === "zh") ? "zh-CN" : "en-AU";
     u.rate = 0.85;
-    u.pitch = 1.15;                 // slightly higher => brighter / less "low"
+    u.pitch = 1.15;
     u.volume = 1.0;
     if(selectedVoice) u.voice = selectedVoice;
     window.speechSynthesis.speak(u);
   }catch(e){ /* ignore */ }
 }
 
-/* ---------- Load the JSON content ---------- */
+/* ---------- Load the chosen child's JSON ---------- */
 async function loadData(){
   const msg = document.getElementById("loadMsg");
   try{
     const res = await fetch(DATA_URL + "?t=" + Date.now());
-    if(!res.ok) throw new Error("HTTP " + res.status);
+    if(!res.ok) throw new Error("HTTP " + res.status + " for " + DATA_URL);
     const data = await res.json();
     state.allItems = (data.items || []);
     window.__meta = data.meta || {};
-    const title = (data.meta && data.meta.title) || "Dictation Adventure";
+    const meta = window.__meta;
+    const title = meta.title || "Dictation Adventure";
     document.getElementById("gameTitle").textContent = "🎈 " + title;
-    const name = (data.meta && data.meta.childName) || "";
     document.getElementById("welcome").textContent =
-      name ? ("Hi " + name + "! Let's practise together! 🌟") : "Let's practise together!";
+      "Pick a list and tap Start to begin. Good luck! 🌟";
     buildSourcePills();
-    msg.innerHTML = '<span class="stat">✅ Loaded <b>' + state.allItems.length + '</b> items</span>';
+    msg.innerHTML = '<span class="stat">✅ Loaded <b>' + state.allItems.length +
+      '</b> items · <b>' + DATA_URL + '</b></span>';
     updateAvailableCount();
   }catch(err){
     msg.innerHTML =
-      '<span class="load-err">⚠️ Could not load words.json.<br>' +
-      'Open this via start.command (a tiny local server).<br>' +
+      '<span class="load-err">⚠️ Could not load <b>' + DATA_URL + '</b><br>' +
+      'Check the file exists next to index.html.<br>' +
       '<small>' + err + '</small></span>';
   }
 }
 
-/* ---------- Build source filter pills from data ---------- */
+/* ---------- Source + page labels ---------- */
 function sourceLabel(item){
-  if(item.source) return item.source;            // explicit source wins
-  if(item.date) return "Source: " + item.date;    // fall back to the item's date
-  return "Misc";
+  return item.source || (item.date ? "Source: " + item.date : "Misc");
+}
+function pageLabel(item){
+  return item.page ? (" · " + item.page) : "";
 }
 function buildSourcePills(){
   const row = document.getElementById("sourceRow");
   const sources = Array.from(new Set(state.allItems.map(sourceLabel))).sort();
   row.innerHTML = '<div class="pill active" data-source="all">All sources</div>' +
-    sources.map(s => '<div class="pill" data-source="'+encodeURIComponent(s)+'">'+
-      s + '</div>').join("");
+    sources.map(s => '<div class="pill" data-source="'+encodeURIComponent(s)+'">'+ s + '</div>').join("");
   row.querySelectorAll(".pill").forEach(p=>{
     p.onclick = ()=>{
       row.querySelectorAll(".pill").forEach(x=>x.classList.remove("active"));
@@ -309,6 +317,14 @@ function buildSourcePills(){
 }
 
 /* ---------- Home screen wiring ---------- */
+document.getElementById("childRow").querySelectorAll(".pill").forEach(p=>{
+  p.onclick = ()=>{
+    document.querySelectorAll("#childRow .pill").forEach(x=>x.classList.remove("active"));
+    p.classList.add("active");
+    DATA_URL = p.dataset.file;
+    loadData();
+  };
+});
 document.getElementById("langRow").querySelectorAll(".pill").forEach(p=>{
   p.onclick = ()=>{
     document.querySelectorAll("#langRow .pill").forEach(x=>x.classList.remove("active"));
@@ -326,21 +342,46 @@ document.querySelectorAll('[data-mode]').forEach(p=>{
 });
 document.getElementById("loadBtn").onclick = loadData;
 
-const voiceTestBtn = document.getElementById("voiceTestBtn");
-if(voiceTestBtn) voiceTestBtn.onclick = ()=> speak("Hello! Let's practise your words today.", "en");
+/* ---------- Dictionary list ---------- */
+document.getElementById("dictBtn").onclick = showDictionary;
+document.getElementById("dictBackBtn").onclick = ()=> show("home");
 
-/* ---------- Filtering by source / language / date ---------- */
-function itemVisible(i){
-  if(String(i.date) === "0" || !i.date) return true; // evergreen item, always available
-  const from = document.getElementById("fromDate").value;
-  const to   = document.getElementById("toDate").value;
-  if(from && i.date < from) return false;
-  if(to   && i.date > to)   return false;
-  return true;
+function showDictionary(){
+  const items = filterItems();
+  const meta = window.__meta || {};
+  document.getElementById("dictTitle").textContent =
+    "📖 Dictionary · " + (meta.childName || "") + (meta.grade ? " " + meta.grade : "");
+  const scroll = document.getElementById("dictScroll");
+  if(items.length === 0){
+    scroll.innerHTML = '<div class="stat">No items for this choice.</div>';
+  }else{
+    // group by source then page
+    const groups = {};
+    items.forEach(i=>{
+      const k = sourceLabel(i) + (i.page ? " " + i.page : "");
+      (groups[k] = groups[k] || []).push(i);
+    });
+    let html = "";
+    Object.keys(groups).sort().forEach(key=>{
+      html += '<div class="label" style="text-align:left; margin-top:12px;">'+
+        escapeHtml(key) + ' <span class="muted">(' + groups[key].length + ')</span></div>';
+      groups[key].forEach(i=>{
+        html += '<div class="dict-item">' +
+          '<div><div class="dict-word">'+ escapeHtml(i.text) + '</div>' +
+          (i.english ? '<div class="muted">'+ escapeHtml(i.english) + '</div>' : '') +
+          '</div>' +
+          '<div class="dict-meta">'+ (i.language==="zh" ? "中文":"EN") +
+          (i.type==="sentence" ? " · sentence" : "") + '</div></div>';
+      });
+    });
+    scroll.innerHTML = html;
+  }
+  show("dictionary");
 }
+
+/* ---------- Filtering ---------- */
 function filterItems(){
   return state.allItems.filter(i=>{
-    if(!itemVisible(i)) return false;
     if(state.lang !== "all" && i.language !== state.lang) return false;
     if(state.source !== "all" && sourceLabel(i) !== state.source) return false;
     return true;
@@ -349,7 +390,7 @@ function filterItems(){
 function updateAvailableCount(){
   const n = filterItems().length;
   document.getElementById("availableMsg").textContent =
-    "📚 " + n + " item" + (n===1?"":"s") + " available for this choice";
+    "📚 " + n + " item" + (n===1?"":"s") + " available";
 }
 
 /* ---------- Start a session ---------- */
@@ -357,7 +398,7 @@ document.getElementById("startBtn").onclick = async ()=>{
   await loadData();
   let pool = filterItems();
   if(pool.length === 0){
-    alert("No items found for this choice. Try 'All sources' or check the dates in words.json.");
+    alert("No items found for this choice. Try 'All sources' or add items to " + DATA_URL);
     return;
   }
   state.session = shuffle(pool.slice());
@@ -373,7 +414,7 @@ function shuffle(a){
 
 /* ---------- Show / hide screens ---------- */
 function show(which){
-  ["home","quiz","result"].forEach(s=>{
+  ["home","quiz","result","dictionary"].forEach(s=>{
     document.getElementById(s).style.display = (s===which) ? "block" : "none";
   });
 }
@@ -387,10 +428,11 @@ function loadQuestion(){
   document.getElementById("progressBar").style.width =
     ((state.idx)/state.session.length*100) + "%";
 
+  document.getElementById("srcTag").textContent = sourceLabel(item);
+  document.getElementById("pageTag").textContent = pageLabel(item);
   const langTag = document.getElementById("langTag");
   langTag.textContent = item.language === "zh" ? "中文" : "EN";
   langTag.className = "lang-tag " + (item.language === "zh" ? "lang-zh" : "lang-en");
-  document.getElementById("typeTag").textContent = item.type || "word";
 
   const input = document.getElementById("answerInput");
   input.className = "answer-input" + (item.language === "zh" ? " zh" : "");
@@ -404,11 +446,7 @@ function loadQuestion(){
     promptText.className = "";
   }else{
     promptText.className = "muted";
-    if(item.language === "zh" && item.pinyin){
-      promptText.textContent = item.pinyin;
-    }else{
-      promptText.textContent = "Tap 🔊 to hear it";
-    }
+    promptText.textContent = "Tap 🔊 to hear it";
     playAudio(item);
   }
 
@@ -426,7 +464,6 @@ function loadQuestion(){
 
 function onEnter(e){ if(e.key === "Enter"){ checkAnswer(); } }
 
-/* ---------- Play item audio, fall back to TTS ---------- */
 function playAudio(item){
   if(item.audio){
     const a = new Audio(item.audio);
@@ -463,13 +500,12 @@ function checkAnswer(){
     document.getElementById("progressBar").style.width =
       ((state.idx+1)/state.session.length*100) + "%";
   }else{
-    state.mistakes.push({text:item.text, language:item.language, pinyin:item.pinyin||"", given:given});
+    state.mistakes.push({text:item.text, source:sourceLabel(item), page:item.page||"",
+      language:item.language, given:given});
     fb.textContent = "Not quite — see the answer below";
     fb.className = "feedback wrong";
     document.getElementById("answerReveal").innerHTML =
       'Correct: <span class="answer-reveal">' + escapeHtml(item.text) + '</span>';
-    if(item.pinyin) document.getElementById("answerReveal").innerHTML +=
-      '<div class="muted">' + escapeHtml(item.pinyin) + '</div>';
   }
   document.getElementById("nextBtn").style.display = "";
 }
@@ -522,9 +558,8 @@ function endSession(){
   }else{
     ml.innerHTML = "<div class='label' style='text-align:left'>Let's review:</div>" +
       state.mistakes.map(m=>
-        '<div style="margin:6px 0;">✅ ' + escapeHtml(m.text) +
-        (m.pinyin ? ' <span class="muted">(' + escapeHtml(m.pinyin) + ')</span>' : '') +
-        '</div>'
+        '<div style="margin:5px 0;">✅ ' + escapeHtml(m.text) +
+        ' <span class="muted">'+ escapeHtml(m.source) + (m.page ? " "+m.page : "") + '</span></div>'
       ).join("");
   }
   show("result");
