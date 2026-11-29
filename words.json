@@ -1,0 +1,728 @@
+{
+  "meta": {
+    "childName": "Crystal",
+    "title": "Dictation Adventure",
+    "holidays": [
+      "2026-01-01",
+      "2026-01-02"
+    ]
+  },
+  "items": [
+    {
+      "id": 1,
+      "date": "2026-12-02",
+      "source": "WP",
+      "language": "en",
+      "type": "word",
+      "text": "strong",
+      "english": "opposite: weak",
+      "hint": "A big, powerful bear 🐻 — opposite: weak",
+      "audio": ""
+    },
+    {
+      "id": 2,
+      "date": "2026-12-02",
+      "source": "WP",
+      "language": "en",
+      "type": "word",
+      "text": "warm",
+      "english": "opposite: cold",
+      "hint": "A sunny day feels this way — opposite: cold",
+      "audio": ""
+    },
+    {
+      "id": 3,
+      "date": "2026-12-02",
+      "source": "WP",
+      "language": "en",
+      "type": "word",
+      "text": "wet",
+      "english": "opposite: dry",
+      "hint": "After the rain, the ground is this — opposite: dry",
+      "audio": ""
+    },
+    {
+      "id": 4,
+      "date": "2026-12-02",
+      "source": "WP",
+      "language": "en",
+      "type": "word",
+      "text": "black",
+      "english": "opposite: white",
+      "hint": "The colour of night / a chalkboard — opposite: white",
+      "audio": ""
+    },
+    {
+      "id": 5,
+      "date": "2026-12-02",
+      "source": "WP",
+      "language": "en",
+      "type": "word",
+      "text": "slow",
+      "english": "opposite: fast",
+      "hint": "A snail moves this way — opposite: fast",
+      "audio": ""
+    },
+    {
+      "id": 6,
+      "date": "2026-12-02",
+      "source": "WP",
+      "language": "en",
+      "type": "word",
+      "text": "like",
+      "english": "opposite: hate",
+      "hint": "I ___ ice cream (the good feeling) — opposite: hate",
+      "audio": ""
+    },
+    {
+      "id": 7,
+      "date": "2026-12-02",
+      "source": "WP",
+      "language": "en",
+      "type": "word",
+      "text": "pull",
+      "english": "opposite: push",
+      "hint": "You ___ a door handle to open it — opposite: push",
+      "audio": ""
+    },
+    {
+      "id": 8,
+      "date": "2026-12-02",
+      "source": "WP",
+      "language": "en",
+      "type": "word",
+      "text": "over",
+      "english": "opposite: under",
+      "hint": "The bridge goes ___ the river — opposite: under",
+      "audio": ""
+    },
+    {
+      "id": 9,
+      "date": "2026-12-02",
+      "source": "WP",
+      "language": "en",
+      "type": "word",
+      "text": "tall",
+      "english": "opposite: short",
+      "hint": "A giraffe is very ___ — opposite: short",
+      "audio": ""
+    },
+    {
+      "id": 10,
+      "date": "2026-12-02",
+      "source": "WP",
+      "language": "en",
+      "type": "word",
+      "text": "thick",
+      "english": "opposite: thin",
+      "hint": "A heavy winter coat is ___ — opposite: thin",
+      "audio": ""
+    },
+    {
+      "id": 11,
+      "date": "2026-12-02",
+      "source": "WP",
+      "language": "en",
+      "type": "word",
+      "text": "sad",
+      "english": "opposite: happy",
+      "hint": "How you feel when you cry — opposite: happy",
+      "audio": ""
+    },
+    {
+      "id": 12,
+      "date": "2026-12-02",
+      "source": "WP",
+      "language": "en",
+      "type": "word",
+      "text": "open",
+      "english": "opposite: shut",
+      "hint": "Please ___ the window to get some air — opposite: shut",
+      "audio": ""
+    },
+    {
+      "id": 13,
+      "date": "2026-12-02",
+      "source": "WP",
+      "language": "en",
+      "type": "word",
+      "text": "cheap",
+      "english": "opposite: dear",
+      "hint": "This costs very little money — opposite: dear",
+      "audio": ""
+    },
+    {
+      "id": 14,
+      "date": "2026-12-02",
+      "source": "WP",
+      "language": "en",
+      "type": "word",
+      "text": "far",
+      "english": "opposite: near",
+      "hint": "The moon looks very ___ — opposite: near",
+      "audio": ""
+    },
+    {
+      "id": 15,
+      "date": "2026-12-02",
+      "source": "WP",
+      "language": "en",
+      "type": "word",
+      "text": "asleep",
+      "english": "opposite: awake",
+      "hint": "At night you close your eyes and go ___ — opposite: awake",
+      "audio": ""
+    },
+    {
+      "id": 16,
+      "date": "2026-12-02",
+      "source": "WP",
+      "language": "en",
+      "type": "word",
+      "text": "never",
+      "english": "opposite: always",
+      "hint": "The opposite of 'always', or 'not ever' — opposite: always",
+      "audio": ""
+    },
+    {
+      "id": 201,
+      "date": "2026-12-02",
+      "source": "Reader",
+      "language": "en",
+      "type": "word",
+      "text": "donkey",
+      "hint": "The main animal; it says 'hee-haw' 🐴",
+      "audio": ""
+    },
+    {
+      "id": 202,
+      "date": "2026-12-02",
+      "source": "Reader",
+      "language": "en",
+      "type": "word",
+      "text": "master",
+      "hint": "The person who owns and takes care of the donkey",
+      "audio": ""
+    },
+    {
+      "id": 203,
+      "date": "2026-12-02",
+      "source": "Reader",
+      "language": "en",
+      "type": "word",
+      "text": "street",
+      "hint": "The place outside the houses, with roads",
+      "audio": ""
+    },
+    {
+      "id": 204,
+      "date": "2026-12-02",
+      "source": "Reader",
+      "language": "en",
+      "type": "word",
+      "text": "brayed",
+      "hint": "The sound a donkey makes: 'hee-haw'!",
+      "audio": ""
+    },
+    {
+      "id": 205,
+      "date": "2026-12-02",
+      "source": "Reader",
+      "language": "en",
+      "type": "word",
+      "text": "sadly",
+      "hint": "In a sad way, with a frown 🙁",
+      "audio": ""
+    },
+    {
+      "id": 206,
+      "date": "2026-12-02",
+      "source": "Reader",
+      "language": "en",
+      "type": "word",
+      "text": "idea",
+      "hint": "A thought that pops into your head 💡",
+      "audio": ""
+    },
+    {
+      "id": 207,
+      "date": "2026-12-02",
+      "source": "Reader",
+      "language": "en",
+      "type": "word",
+      "text": "Bremen",
+      "hint": "The name of the town in the story",
+      "audio": ""
+    },
+    {
+      "id": 208,
+      "date": "2026-12-02",
+      "source": "Reader",
+      "language": "en",
+      "type": "word",
+      "text": "Town",
+      "hint": "A small city, smaller than a big city",
+      "audio": ""
+    },
+    {
+      "id": 209,
+      "date": "2026-12-02",
+      "source": "Reader",
+      "language": "en",
+      "type": "word",
+      "text": "sing",
+      "hint": "To make music with your voice 🎵",
+      "audio": ""
+    },
+    {
+      "id": 210,
+      "date": "2026-12-02",
+      "source": "Reader",
+      "language": "en",
+      "type": "word",
+      "text": "living",
+      "hint": "A way of earning money to survive",
+      "audio": ""
+    },
+    {
+      "id": 211,
+      "date": "2026-12-02",
+      "source": "Reader",
+      "language": "en",
+      "type": "word",
+      "text": "road",
+      "hint": "Where cars and the donkey travel",
+      "audio": ""
+    },
+    {
+      "id": 212,
+      "date": "2026-12-02",
+      "source": "Reader",
+      "language": "en",
+      "type": "word",
+      "text": "saw",
+      "hint": "Past of 'see' — your eyes found it 👀",
+      "audio": ""
+    },
+    {
+      "id": 213,
+      "date": "2026-12-02",
+      "source": "Reader",
+      "language": "en",
+      "type": "word",
+      "text": "skinny",
+      "hint": "Very thin, not fat — like a thin dog",
+      "audio": ""
+    },
+    {
+      "id": 214,
+      "date": "2026-12-02",
+      "source": "Reader",
+      "language": "en",
+      "type": "word",
+      "text": "dog",
+      "hint": "The animal that says 'woof, woof' 🐶",
+      "audio": ""
+    },
+    {
+      "id": 215,
+      "date": "2026-12-02",
+      "source": "Reader",
+      "language": "en",
+      "type": "word",
+      "text": "bundle",
+      "hint": "A tied-up packet, like a bundle of sticks",
+      "audio": ""
+    },
+    {
+      "id": 216,
+      "date": "2026-12-02",
+      "source": "Reader",
+      "language": "en",
+      "type": "word",
+      "text": "sticks",
+      "hint": "Thin pieces of wood",
+      "audio": ""
+    },
+    {
+      "id": 217,
+      "date": "2026-12-02",
+      "source": "Reader",
+      "language": "en",
+      "type": "word",
+      "text": "woof",
+      "hint": "The sound a dog makes 🐶",
+      "audio": ""
+    },
+    {
+      "id": 218,
+      "date": "2026-12-02",
+      "source": "Reader",
+      "language": "en",
+      "type": "word",
+      "text": "hunt",
+      "hint": "To chase and try to catch animals",
+      "audio": ""
+    },
+    {
+      "id": 219,
+      "date": "2026-12-02",
+      "source": "Reader",
+      "language": "en",
+      "type": "word",
+      "text": "want",
+      "hint": "To wish for something",
+      "audio": ""
+    },
+    {
+      "id": 220,
+      "date": "2026-12-02",
+      "source": "Reader",
+      "language": "en",
+      "type": "word",
+      "text": "come",
+      "hint": "To move toward a place",
+      "audio": ""
+    },
+    {
+      "id": 221,
+      "date": "2026-12-02",
+      "source": "Reader",
+      "language": "en",
+      "type": "word",
+      "text": "with",
+      "hint": "Together — 'come with me'",
+      "audio": ""
+    },
+    {
+      "id": 222,
+      "date": "2026-12-02",
+      "source": "Reader",
+      "language": "en",
+      "type": "word",
+      "text": "me",
+      "hint": "The word for yourself",
+      "audio": ""
+    },
+    {
+      "id": 223,
+      "date": "2026-12-02",
+      "source": "Reader",
+      "language": "en",
+      "type": "word",
+      "text": "said",
+      "hint": "Past of 'say' — used before a speech",
+      "audio": ""
+    },
+    {
+      "id": 301,
+      "date": "2026-12-02",
+      "source": "MyPal",
+      "language": "en",
+      "type": "word",
+      "text": "grasslands",
+      "hint": "Flat, open land covered with grass",
+      "audio": ""
+    },
+    {
+      "id": 302,
+      "date": "2026-12-02",
+      "source": "MyPal",
+      "language": "en",
+      "type": "word",
+      "text": "roam",
+      "hint": "To move around freely, like animals on the grass",
+      "audio": ""
+    },
+    {
+      "id": 303,
+      "date": "2026-12-02",
+      "source": "MyPal",
+      "language": "en",
+      "type": "word",
+      "text": "lions",
+      "hint": "Big wild cats with a mane 🦁",
+      "audio": ""
+    },
+    {
+      "id": 304,
+      "date": "2026-12-02",
+      "source": "MyPal",
+      "language": "en",
+      "type": "word",
+      "text": "zebras",
+      "hint": "Black-and-white striped horses 🦓",
+      "audio": ""
+    },
+    {
+      "id": 305,
+      "date": "2026-12-02",
+      "source": "MyPal",
+      "language": "en",
+      "type": "word",
+      "text": "giraffes",
+      "hint": "Very tall animals with long necks",
+      "audio": ""
+    },
+    {
+      "id": 306,
+      "date": "2026-12-02",
+      "source": "MyPal",
+      "language": "en",
+      "type": "word",
+      "text": "deer",
+      "hint": "Small wild animals with antlers",
+      "audio": ""
+    },
+    {
+      "id": 307,
+      "date": "2026-12-02",
+      "source": "MyPal",
+      "language": "en",
+      "type": "word",
+      "text": "grasses",
+      "hint": "Plants that cover the ground 🌿",
+      "audio": ""
+    },
+    {
+      "id": 308,
+      "date": "2026-12-02",
+      "source": "MyPal",
+      "language": "en",
+      "type": "word",
+      "text": "leaves",
+      "hint": "The flat green parts on a tree",
+      "audio": ""
+    },
+    {
+      "id": 309,
+      "date": "2026-12-02",
+      "source": "MyPal",
+      "language": "en",
+      "type": "word",
+      "text": "watch",
+      "hint": "To look carefully; 'keep watch'",
+      "audio": ""
+    },
+    {
+      "id": 310,
+      "date": "2026-12-02",
+      "source": "MyPal",
+      "language": "en",
+      "type": "word",
+      "text": "oceans",
+      "hint": "Very large areas of salty sea water 🌊",
+      "audio": ""
+    },
+    {
+      "id": 311,
+      "date": "2026-12-02",
+      "source": "MyPal",
+      "language": "en",
+      "type": "word",
+      "text": "whales",
+      "hint": "Huge animals that swim in the sea",
+      "audio": ""
+    },
+    {
+      "id": 312,
+      "date": "2026-12-02",
+      "source": "MyPal",
+      "language": "en",
+      "type": "word",
+      "text": "dolphins",
+      "hint": "Smart sea animals that jump and click",
+      "audio": ""
+    },
+    {
+      "id": 313,
+      "date": "2026-12-02",
+      "source": "MyPal",
+      "language": "en",
+      "type": "word",
+      "text": "colourful",
+      "hint": "Having many bright colours 🎨",
+      "audio": ""
+    },
+    {
+      "id": 314,
+      "date": "2026-12-02",
+      "source": "MyPal",
+      "language": "en",
+      "type": "word",
+      "text": "fish",
+      "hint": "Sea animals that swim with fins",
+      "audio": ""
+    },
+    {
+      "id": 315,
+      "date": "2026-12-02",
+      "source": "MyPal",
+      "language": "en",
+      "type": "word",
+      "text": "sharks",
+      "hint": "Large sea fish with sharp teeth 🦈",
+      "audio": ""
+    },
+    {
+      "id": 316,
+      "date": "2026-12-02",
+      "source": "MyPal",
+      "language": "en",
+      "type": "word",
+      "text": "seals",
+      "hint": "Soft sea animals that can't walk well",
+      "audio": ""
+    },
+    {
+      "id": 317,
+      "date": "2026-12-02",
+      "source": "MyPal",
+      "language": "en",
+      "type": "word",
+      "text": "octopus",
+      "hint": "A sea animal with eight arms",
+      "audio": ""
+    },
+    {
+      "id": 318,
+      "date": "2026-12-02",
+      "source": "MyPal",
+      "language": "en",
+      "type": "word",
+      "text": "hunting",
+      "hint": "Looking for and catching food",
+      "audio": ""
+    },
+    {
+      "id": 319,
+      "date": "2026-12-02",
+      "source": "MyPal",
+      "language": "en",
+      "type": "word",
+      "text": "tasty",
+      "hint": "Tasting good, yummy 🍎",
+      "audio": ""
+    },
+    {
+      "id": 320,
+      "date": "2026-12-02",
+      "source": "MyPal",
+      "language": "en",
+      "type": "word",
+      "text": "rainforests",
+      "hint": "Very wet, green forests full of trees 🌴",
+      "audio": ""
+    },
+    {
+      "id": 321,
+      "date": "2026-12-02",
+      "source": "MyPal",
+      "language": "en",
+      "type": "word",
+      "text": "families",
+      "hint": "A group of people or animals that live together",
+      "audio": ""
+    },
+    {
+      "id": 322,
+      "date": "2026-12-02",
+      "source": "MyPal",
+      "language": "en",
+      "type": "word",
+      "text": "eating",
+      "hint": "Putting food in your mouth and chewing",
+      "audio": ""
+    },
+    {
+      "id": 323,
+      "date": "2026-12-02",
+      "source": "MyPal",
+      "language": "en",
+      "type": "word",
+      "text": "lunch",
+      "hint": "The meal you eat at midday",
+      "audio": ""
+    },
+    {
+      "id": 324,
+      "date": "2026-12-02",
+      "source": "MyPal",
+      "language": "en",
+      "type": "word",
+      "text": "parrots",
+      "hint": "Colourful birds that can talk 🦜",
+      "audio": ""
+    },
+    {
+      "id": 325,
+      "date": "2026-12-02",
+      "source": "MyPal",
+      "language": "en",
+      "type": "word",
+      "text": "insects",
+      "hint": "Tiny animals with six legs, like bees 🐜",
+      "audio": ""
+    },
+    {
+      "id": 326,
+      "date": "2026-12-02",
+      "source": "MyPal",
+      "language": "en",
+      "type": "word",
+      "text": "butterflies",
+      "hint": "Pretty insects with big wings",
+      "audio": ""
+    },
+    {
+      "id": 327,
+      "date": "2026-12-02",
+      "source": "MyPal",
+      "language": "en",
+      "type": "word",
+      "text": "fly",
+      "hint": "To move through the air",
+      "audio": ""
+    },
+    {
+      "id": 328,
+      "date": "2026-12-02",
+      "source": "MyPal",
+      "language": "en",
+      "type": "word",
+      "text": "air",
+      "hint": "The gas you breathe",
+      "audio": ""
+    },
+    {
+      "id": 329,
+      "date": "2026-12-02",
+      "source": "MyPal",
+      "language": "en",
+      "type": "word",
+      "text": "sea",
+      "hint": "The large body of salty water",
+      "audio": ""
+    },
+    {
+      "id": 330,
+      "date": "2026-12-02",
+      "source": "MyPal",
+      "language": "en",
+      "type": "word",
+      "text": "land",
+      "hint": "The solid ground where we walk",
+      "audio": ""
+    },
+    {
+      "id": 331,
+      "date": "2026-12-02",
+      "source": "MyPal",
+      "language": "en",
+      "type": "word",
+      "text": "orang-utans",
+      "hint": "Large monkeys that live in rainforests",
+      "audio": ""
+    }
+  ]
+}

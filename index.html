@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>Dictation Adventure</title>
+<style>
+  :root{
+    --pink:#ff6b9d; --purple:#845ec2; --blue:#4d96ff; --green:#2ecc71;
+    --bg1:#ffe6f0; --bg2:#e6f0ff; --card:#ffffff; --ink:#333; --soft:#888;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  body{margin:0; font-family:-apple-system,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+    background:linear-gradient(135deg,var(--bg1),var(--bg2)); min-height:100vh;
+    color:var(--ink); display:flex; justify-content:center;}
+  .app{width:100%; max-width:760px; padding:18px; display:flex; flex-direction:column; gap:16px;}
+  .card{background:var(--card); border-radius:22px; padding:20px; box-shadow:0 10px 30px rgba(0,0,0,.08);}
+  h1{margin:0; font-size:26px; text-align:center;
+    background:linear-gradient(90deg,var(--pink),var(--purple));
+    -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .sub{text-align:center; color:var(--soft); margin-top:4px;}
+  .row{display:flex; gap:10px; flex-wrap:wrap; justify-content:center;}
+  .pill{border:2px solid #eee; background:#fff; padding:10px 16px; border-radius:999px;
+    font-size:16px; cursor:pointer; transition:.15s;}
+  .pill.active{border-color:var(--pink); background:#fff0f6; color:var(--pink); font-weight:700;}
+  .label{font-size:13px; color:var(--soft); margin:14px 0 6px; text-align:center;}
+  button{font-family:inherit; cursor:pointer; border:none; border-radius:16px;
+    padding:14px 22px; font-size:18px; font-weight:700; color:#fff;
+    background:linear-gradient(90deg,var(--pink),var(--purple));}
+  button:active{transform:scale(.97);}
+  button.ghost{background:#fff; color:var(--purple); border:2px solid #eee;}
+  button.small{padding:10px 14px; font-size:15px; border-radius:12px;}
+  .big{width:100%;}
+  .stage{display:flex; flex-direction:column; align-items:center; gap:16px; text-align:center;}
+  .badge{display:inline-flex; gap:8px; align-items:center; font-size:13px; color:var(--soft);}
+  .lang-tag{padding:3px 10px; border-radius:8px; font-size:12px; font-weight:700; color:#fff;}
+  .lang-zh{background:var(--pink);} .lang-en{background:var(--blue);}
+  .prompt{min-height:64px; font-size:26px; font-weight:700; display:flex;
+    align-items:center; justify-content:center; flex-wrap:wrap; gap:12px;}
+  .answer-input{width:100%; text-align:center; font-size:24px; padding:16px;
+    border:3px solid #eee; border-radius:16px; outline:none;}
+  .answer-input:focus{border-color:var(--purple);}
+  .answer-input.zh{font-size:30px;}
+  .feedback{min-height:44px; font-size:20px; font-weight:700;}
+  .correct{color:var(--green);} .wrong{color:#ff4d6d;}
+  .answer-reveal{font-size:30px; letter-spacing:2px; color:var(--purple);}
+  .hint-box{background:#fff7e6; border:2px dashed #ffd591; border-radius:14px;
+    padding:14px; font-size:17px; width:100%;}
+  .progress{width:100%; height:14px; background:#eee; border-radius:999px; overflow:hidden;}
+  .progress > div{height:100%; background:linear-gradient(90deg,var(--green),#7ed957); transition:.3s;}
+  .stat{text-align:center; font-size:15px; color:var(--soft);}
+  .emoji{font-size:80px; line-height:1;}
+  .center{text-align:center;}
+  .muted{color:var(--soft); font-size:14px;}
+  .load-err{color:#ff4d6d; text-align:center; font-weight:700;}
+  input[type=date], select{font-size:16px; padding:10px; border-radius:12px;
+    border:2px solid #eee; flex:1; min-width:120px;}
+  @media(max-width:520px){ .prompt{font-size:22px;} .answer-reveal{font-size:24px;} }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== HOME / SETUP SCREEN ===== -->
+  <section id="home">
+    <div class="card">
+      <h1 id="gameTitle">🎈 Dictation Adventure</h1>
+      <div class="sub" id="welcome">Let's practise together!</div>
+
+      <div class="label">Choose what to practise</div>
+      <div class="row" id="langRow">
+        <div class="pill active" data-lang="en">English</div>
+        <div class="pill" data-lang="zh">中文</div>
+      </div>
+
+      <div class="label">Choose the source</div>
+      <div class="row" id="sourceRow">
+        <div class="pill active" data-source="all">All sources</div>
+      </div>
+
+      <div class="label">How to practise</div>
+      <div class="row">
+        <div class="pill active" data-mode="listen" style="flex:1">🎧 Listen &amp; Type</div>
+        <div class="pill" data-mode="read" style="flex:1">👀 Read &amp; Type</div>
+      </div>
+
+      <div class="label">Voice (choose a voice)</div>
+      <div class="row">
+        <select id="voiceSelect" style="flex:1;"></select>
+      </div>
+      <div class="row" style="margin-top:6px;">
+        <button class="ghost small" id="voiceTestBtn">🔊 Test voice</button>
+        <span class="muted" id="voiceInfo"></span>
+      </div>
+
+      <div class="label">Date range (shows items added by date)</div>
+      <div class="row">
+        <input type="date" id="fromDate" title="From date">
+        <input type="date" id="toDate" title="To date">
+      </div>
+
+      <div class="row" style="margin-top:16px;">
+        <button class="big" id="startBtn">Start ✨</button>
+        <button class="ghost small" id="loadBtn">🔄 Reload data</button>
+      </div>
+      <div id="loadMsg" style="margin-top:10px;"></div>
+      <div id="availableMsg" class="stat" style="margin-top:8px;"></div>
+    </div>
+
+    <p class="muted center" style="margin-top:12px;">
+      Tip: add new words/sentences in <b>words.json</b> anytime — no programming needed.
+    </p>
+  </section>
+
+  <!-- ===== QUIZ SCREEN ===== -->
+  <section id="quiz" style="display:none;">
+    <div class="card">
+      <div class="badge" style="justify-content:space-between; width:100%;">
+        <span id="counter">1 / 5</span>
+        <span id="score">⭐ 0</span>
+        <button class="ghost small" id="quitBtn">⤺ Menu</button>
+      </div>
+
+      <div class="progress"><div id="progressBar" style="width:0%"></div></div>
+
+      <div class="stage">
+        <div class="badge">
+          <span id="langTag" class="lang-tag lang-en">EN</span>
+          <span id="typeTag" class="muted">word</span>
+        </div>
+
+        <div class="prompt" id="promptArea">
+          <button class="ghost small" id="speakBtn">🔊 Read</button>
+          <span id="promptText" class="muted">Loading…</span>
+        </div>
+
+        <input class="answer-input" id="answerInput"
+               type="text" autocomplete="off" autocapitalize="off"
+               autocorrect="off" spellcheck="false"
+               placeholder="Type your answer here…" />
+
+        <div class="feedback" id="feedback"></div>
+        <div id="answerReveal"></div>
+
+        <div id="hintArea" style="width:100%;"></div>
+
+        <div class="row" style="width:100%;">
+          <button class="ghost small" id="hintBtn">💡 Hint</button>
+          <button id="checkBtn">Check ✔</button>
+          <button class="ghost small" id="nextBtn" style="display:none;">Next ➜</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RESULT SCREEN ===== -->
+  <section id="result" style="display:none;">
+    <div class="card center">
+      <div class="emoji" id="resultEmoji">🎉</div>
+      <h1 id="resultTitle">Well done!</h1>
+      <div class="stat" id="resultScore" style="font-size:22px; color:var(--purple); margin:8px 0;">
+        You scored 0 / 0
+      </div>
+      <div id="mistakeList" style="text-align:left; margin:12px 0;"></div>
+      <div class="row" style="justify-content:center;">
+        <button id="againBtn">Play again 🔁</button>
+        <button class="ghost small" id="menuBtn">Menu</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* =========================================================
+   Dictation Adventure
+   The parent only edits words.json. This file has no content.
+   ========================================================= */
+const DATA_URL = "words.json";   // the file you edit to add content
+
+const state = {
+  allItems: [],
+  session: [],
+  idx: 0,
+  score: 0,
+  mode: "listen",     // listen = show pinyin/speak, read = show the word
+  lang: "en",
+  source: "all",
+  mistakes: []
+};
+
+/* ---------- Voice setup (prefers a female / higher voice) ---------- */
+// Default voice: Karen (Australian English). Fall back to other female voices.
+const DEFAULT_VOICE_NAME = "karen";
+const DEFAULT_VOICE_LANG = "en-AU";
+const VOICE_PREF = ["karen", "victoria", "samantha", "tessa", "moira", "zoe", "amelie", "fiona", "female", "woman", "girl"];
+const FEMALE_HINTS = ["female", "woman", "girl"];
+let voices = [];
+let selectedVoice = null;
+
+function loadVoices(){
+  voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+  selectedVoice = chooseBestVoice();
+  buildVoiceList();
+}
+function isDefaultVoice(v){
+  if(!v) return false;
+  const n = (v.name || "").toLowerCase();
+  const l = (v.lang || "").toLowerCase();
+  return n.includes(DEFAULT_VOICE_NAME) && l.startsWith(DEFAULT_VOICE_LANG);
+}
+function chooseBestVoice(){
+  if(!voices.length) return null;
+  // 1) the exact default voice: Karen (en-AU)
+  let v = voices.find(isDefaultVoice);
+  if(v) return v;
+  // 2) by preferred name
+  for(const name of VOICE_PREF){
+    v = voices.find(x => x.name.toLowerCase().includes(name));
+    if(v) return v;
+  }
+  // 3) an English voice
+  v = voices.find(x => /en/i.test(x.lang));
+  if(v) return v;
+  return voices[0];
+}
+function buildVoiceList(){
+  const sel = document.getElementById("voiceSelect");
+  if(!sel) return;
+  let defaultIdx = voices.findIndex(isDefaultVoice);
+  sel.innerHTML = voices.map((x,i) =>
+    '<option value="'+i+'"'+(i===defaultIdx ? ' selected' : '')+'>'+ x.name +
+    (isDefaultVoice(x) ? " ⭐" : "") +
+    "  (" + x.lang + ")</option>").join("");
+  sel.onchange = ()=>{ selectedVoice = voices[Number(sel.value)]; updateVoiceInfo(); };
+  updateVoiceInfo();
+}
+function updateVoiceInfo(){
+  const info = document.getElementById("voiceInfo");
+  if(!info) return;
+  info.textContent = selectedVoice ? ("▶ using: " + selectedVoice.name) : "";
+}
+if(window.speechSynthesis){
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+  loadVoices();
+}
+
+function speak(text, lang){
+  try{
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = (lang === "zh") ? "zh-CN" : "en-US";
+    u.rate = 0.85;
+    u.pitch = 1.15;                 // slightly higher => brighter / less "low"
+    u.volume = 1.0;
+    if(selectedVoice) u.voice = selectedVoice;
+    window.speechSynthesis.speak(u);
+  }catch(e){ /* ignore */ }
+}
+
+/* ---------- Load the JSON content ---------- */
+async function loadData(){
+  const msg = document.getElementById("loadMsg");
+  try{
+    const res = await fetch(DATA_URL + "?t=" + Date.now());
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    state.allItems = (data.items || []);
+    window.__meta = data.meta || {};
+    const title = (data.meta && data.meta.title) || "Dictation Adventure";
+    document.getElementById("gameTitle").textContent = "🎈 " + title;
+    const name = (data.meta && data.meta.childName) || "";
+    document.getElementById("welcome").textContent =
+      name ? ("Hi " + name + "! Let's practise together! 🌟") : "Let's practise together!";
+    buildSourcePills();
+    msg.innerHTML = '<span class="stat">✅ Loaded <b>' + state.allItems.length + '</b> items</span>';
+    updateAvailableCount();
+  }catch(err){
+    msg.innerHTML =
+      '<span class="load-err">⚠️ Could not load words.json.<br>' +
+      'Open this via start.command (a tiny local server).<br>' +
+      '<small>' + err + '</small></span>';
+  }
+}
+
+/* ---------- Build source filter pills from data ---------- */
+function sourceLabel(item){
+  if(item.source) return item.source;            // explicit source wins
+  if(item.date) return "Source: " + item.date;    // fall back to the item's date
+  return "Misc";
+}
+function buildSourcePills(){
+  const row = document.getElementById("sourceRow");
+  const sources = Array.from(new Set(state.allItems.map(sourceLabel))).sort();
+  row.innerHTML = '<div class="pill active" data-source="all">All sources</div>' +
+    sources.map(s => '<div class="pill" data-source="'+encodeURIComponent(s)+'">'+
+      s + '</div>').join("");
+  row.querySelectorAll(".pill").forEach(p=>{
+    p.onclick = ()=>{
+      row.querySelectorAll(".pill").forEach(x=>x.classList.remove("active"));
+      p.classList.add("active");
+      const raw = p.dataset.source;
+      state.source = raw === "all" ? "all" : decodeURIComponent(raw);
+      updateAvailableCount();
+    };
+  });
+}
+
+/* ---------- Home screen wiring ---------- */
+document.getElementById("langRow").querySelectorAll(".pill").forEach(p=>{
+  p.onclick = ()=>{
+    document.querySelectorAll("#langRow .pill").forEach(x=>x.classList.remove("active"));
+    p.classList.add("active");
+    state.lang = p.dataset.lang;
+    updateAvailableCount();
+  };
+});
+document.querySelectorAll('[data-mode]').forEach(p=>{
+  p.onclick = ()=>{
+    document.querySelectorAll('[data-mode]').forEach(x=>x.classList.remove("active"));
+    p.classList.add("active");
+    state.mode = p.dataset.mode;
+  };
+});
+document.getElementById("loadBtn").onclick = loadData;
+
+const voiceTestBtn = document.getElementById("voiceTestBtn");
+if(voiceTestBtn) voiceTestBtn.onclick = ()=> speak("Hello! Let's practise your words today.", "en");
+
+/* ---------- Filtering by source / language / date ---------- */
+function itemVisible(i){
+  if(String(i.date) === "0" || !i.date) return true; // evergreen item, always available
+  const from = document.getElementById("fromDate").value;
+  const to   = document.getElementById("toDate").value;
+  if(from && i.date < from) return false;
+  if(to   && i.date > to)   return false;
+  return true;
+}
+function filterItems(){
+  return state.allItems.filter(i=>{
+    if(!itemVisible(i)) return false;
+    if(state.lang !== "all" && i.language !== state.lang) return false;
+    if(state.source !== "all" && sourceLabel(i) !== state.source) return false;
+    return true;
+  });
+}
+function updateAvailableCount(){
+  const n = filterItems().length;
+  document.getElementById("availableMsg").textContent =
+    "📚 " + n + " item" + (n===1?"":"s") + " available for this choice";
+}
+
+/* ---------- Start a session ---------- */
+document.getElementById("startBtn").onclick = async ()=>{
+  await loadData();
+  let pool = filterItems();
+  if(pool.length === 0){
+    alert("No items found for this choice. Try 'All sources' or check the dates in words.json.");
+    return;
+  }
+  state.session = shuffle(pool.slice());
+  state.idx = 0; state.score = 0; state.mistakes = [];
+  show("quiz");
+  loadQuestion();
+};
+
+function shuffle(a){
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+
+/* ---------- Show / hide screens ---------- */
+function show(which){
+  ["home","quiz","result"].forEach(s=>{
+    document.getElementById(s).style.display = (s===which) ? "block" : "none";
+  });
+}
+
+/* ---------- Load one question ---------- */
+function loadQuestion(){
+  const item = state.session[state.idx];
+  document.getElementById("counter").textContent =
+    (state.idx+1) + " / " + state.session.length;
+  document.getElementById("score").textContent = "⭐ " + state.score;
+  document.getElementById("progressBar").style.width =
+    ((state.idx)/state.session.length*100) + "%";
+
+  const langTag = document.getElementById("langTag");
+  langTag.textContent = item.language === "zh" ? "中文" : "EN";
+  langTag.className = "lang-tag " + (item.language === "zh" ? "lang-zh" : "lang-en");
+  document.getElementById("typeTag").textContent = item.type || "word";
+
+  const input = document.getElementById("answerInput");
+  input.className = "answer-input" + (item.language === "zh" ? " zh" : "");
+  input.value = "";
+  input.disabled = false;
+  input.placeholder = (item.language === "zh") ? "在这里输入答案…" : "Type your answer here…";
+
+  const promptText = document.getElementById("promptText");
+  if(state.mode === "read"){
+    promptText.textContent = item.text;
+    promptText.className = "";
+  }else{
+    promptText.className = "muted";
+    if(item.language === "zh" && item.pinyin){
+      promptText.textContent = item.pinyin;
+    }else{
+      promptText.textContent = "Tap 🔊 to hear it";
+    }
+    playAudio(item);
+  }
+
+  document.getElementById("feedback").textContent = "";
+  document.getElementById("feedback").className = "feedback";
+  document.getElementById("answerReveal").innerHTML = "";
+  document.getElementById("hintArea").innerHTML = "";
+  document.getElementById("checkBtn").style.display = "";
+  document.getElementById("nextBtn").style.display = "none";
+  document.getElementById("speakBtn").style.display = (state.mode === "listen") ? "" : "none";
+
+  input.focus();
+  input.addEventListener("keydown", onEnter, {once:true});
+}
+
+function onEnter(e){ if(e.key === "Enter"){ checkAnswer(); } }
+
+/* ---------- Play item audio, fall back to TTS ---------- */
+function playAudio(item){
+  if(item.audio){
+    const a = new Audio(item.audio);
+    a.play().catch(()=> speak(item.text, item.language));
+  }else{
+    speak(item.text, item.language);
+  }
+}
+
+document.getElementById("speakBtn").onclick = ()=>{
+  const item = state.session[state.idx];
+  if(item){ playAudio(item); }
+};
+
+/* ---------- Check the answer ---------- */
+function normalize(str){
+  return String(str).toLowerCase()
+    .replace(/[\s，。、；：！？,.!?\-—'"’“”()（）]/g, "");
+}
+function checkAnswer(){
+  const item = state.session[state.idx];
+  const given = document.getElementById("answerInput").value;
+  const fb = document.getElementById("feedback");
+  const correct = normalize(given) === normalize(item.text);
+
+  document.getElementById("answerInput").disabled = true;
+  document.getElementById("checkBtn").style.display = "none";
+
+  if(correct){
+    state.score++;
+    document.getElementById("score").textContent = "⭐ " + state.score;
+    fb.textContent = "🎉 Correct!";
+    fb.className = "feedback correct";
+    document.getElementById("progressBar").style.width =
+      ((state.idx+1)/state.session.length*100) + "%";
+  }else{
+    state.mistakes.push({text:item.text, language:item.language, pinyin:item.pinyin||"", given:given});
+    fb.textContent = "Not quite — see the answer below";
+    fb.className = "feedback wrong";
+    document.getElementById("answerReveal").innerHTML =
+      'Correct: <span class="answer-reveal">' + escapeHtml(item.text) + '</span>';
+    if(item.pinyin) document.getElementById("answerReveal").innerHTML +=
+      '<div class="muted">' + escapeHtml(item.pinyin) + '</div>';
+  }
+  document.getElementById("nextBtn").style.display = "";
+}
+
+document.getElementById("checkBtn").onclick = checkAnswer;
+document.getElementById("nextBtn").onclick = ()=>{
+  state.idx++;
+  if(state.idx >= state.session.length){ endSession(); }
+  else{ loadQuestion(); }
+};
+
+document.getElementById("hintBtn").onclick = ()=>{
+  const item = state.session[state.idx];
+  const area = document.getElementById("hintArea");
+  let html = "";
+  if(item.hint){ html += '<div class="hint-box">💡 ' + escapeHtml(item.hint) + '</div>'; }
+  if(item.english && item.language === "zh"){
+    html += '<div class="hint-box">🔤 ' + escapeHtml(item.english) + '</div>';
+  }
+  area.innerHTML = html;
+};
+
+document.getElementById("quitBtn").onclick = ()=>{ show("home"); };
+document.getElementById("menuBtn").onclick = ()=>{ show("home"); };
+document.getElementById("againBtn").onclick = ()=>{ document.getElementById("startBtn").click(); };
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+/* ---------- End of session ---------- */
+function endSession(){
+  const total = state.session.length;
+  const pct = total ? Math.round(state.score/total*100) : 0;
+  document.getElementById("resultScore").textContent =
+    "You scored " + state.score + " / " + total + "  (" + pct + "%)";
+  let emoji="🎉", title="Well done!";
+  if(pct === 100){ emoji="🏆"; title="Perfect! Amazing!"; }
+  else if(pct >= 80){ emoji="🌟"; title="Great job!"; }
+  else if(pct >= 50){ emoji="👍"; title="Good try!"; }
+  else { emoji="💪"; title="Keep practising!"; }
+  document.getElementById("resultEmoji").textContent = emoji;
+  document.getElementById("resultTitle").textContent = title;
+
+  const ml = document.getElementById("mistakeList");
+  if(state.mistakes.length === 0){
+    ml.innerHTML = '<div class="stat">No mistakes — flawless! 🎯</div>';
+  }else{
+    ml.innerHTML = "<div class='label' style='text-align:left'>Let's review:</div>" +
+      state.mistakes.map(m=>
+        '<div style="margin:6px 0;">✅ ' + escapeHtml(m.text) +
+        (m.pinyin ? ' <span class="muted">(' + escapeHtml(m.pinyin) + ')</span>' : '') +
+        '</div>'
+      ).join("");
+  }
+  show("result");
+}
+
+/* ---------- Boot ---------- */
+loadData();
+</script>
+</body>
+</html>
