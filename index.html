@@ -210,9 +210,14 @@ const state = {
   mistakes: []
 };
 
-/* ---------- Voice setup (default: Karen en-AU) ---------- */
-const DEFAULT_VOICE_NAME = "karen";
-const DEFAULT_VOICE_LANG = "en-AU";
+/* ---------- Voice setup ----------
+   Default voices by language:
+     English -> Karen (en-AU)
+     Chinese -> Sinyi (yue-HK)        fallback: any yue / zh voice
+   Dropdown shows en- / zh- / yue- voices only.
+   When the child types/dictates, the matching-language default is used. */
+const EN_DEFAULT  = { name: "karen", lang: "en-AU" };
+const ZH_DEFAULT  = { name: "sinyi", lang: "yue-HK" };
 const VOICE_PREF = ["karen", "victoria", "samantha", "tessa", "moira", "zoe", "amelie", "fiona", "female", "woman", "girl"];
 let voices = [];
 let selectedVoice = null;
@@ -222,45 +227,64 @@ function loadVoices(){
   if(!selectedVoice) selectedVoice = chooseBestVoice();
   buildVoiceList(document.getElementById("voiceSelectQuiz"));
 }
-function isDefaultVoice(v){
+function voiceMatches(v, def){
   if(!v) return false;
   const n = (v.name || "").toLowerCase();
   const l = (v.lang || "").toLowerCase();
-  return n.includes(DEFAULT_VOICE_NAME) && l.startsWith(DEFAULT_VOICE_LANG);
+  // match by name+lang, or just lang prefix (e.g. any yue-* / en-*)
+  return (n.includes(def.name) && l.startsWith(def.lang)) ||
+         l === def.lang ||
+         (def.lang && l.startsWith(def.lang.slice(0,2)));
 }
-function chooseBestVoice(){
+// The default voice to use for a given language ("zh"/"yue" => Sinyi, else Karen)
+function defaultVoiceFor(lang){
   if(!voices.length) return null;
-  let v = voices.find(isDefaultVoice);          // 1) Karen (en-AU)
-  if(v) return v;
-  for(const name of VOICE_PREF){                // 2) other female voices
-    v = voices.find(x => x.name.toLowerCase().includes(name));
+  if(lang === "zh" || lang === "yue"){
+    // 1) Sinyi (yue-HK)  2) any yue-*  3) any zh-*
+    let v = voices.find(x => voiceMatches(x, ZH_DEFAULT));
+    if(v) return v;
+    v = voices.find(x => (x.lang||"").toLowerCase().startsWith("yue"));
+    if(v) return v;
+    v = voices.find(x => (x.lang||"").toLowerCase().startsWith("zh"));
     if(v) return v;
   }
-  v = voices.find(x => /en/i.test(x.lang));     // 3) any English voice
+  // English default: Karen (en-AU), then any en-*
+  v = voices.find(x => voiceMatches(x, EN_DEFAULT));
   if(v) return v;
-  return voices[0];
+  v = voices.find(x => (x.lang||"").toLowerCase().startsWith("en"));
+  if(v) return v;
+  return voices[0] || null;
+}
+// Is this voice one of the language defaults (for the ⭐ marker)?
+function isDefaultVoice(v){
+  return voiceMatches(v, EN_DEFAULT) || voiceMatches(v, ZH_DEFAULT);
+}
+function chooseBestVoice(){ return defaultVoiceFor("en"); }
+function langClass(v){
+  const l = (v && v.lang || "").toLowerCase();
+  return l.startsWith("en") ? 0 : 1;   // English group first, then zh/yue
 }
 function isEnZh(v){
   const l = (v && v.lang || "").toLowerCase();
-  return l.startsWith("en") || l.startsWith("zh");
+  return l.startsWith("en") || l.startsWith("zh") || l.startsWith("yue");
 }
 function buildVoiceList(sel){
   if(!sel) return;
-  // Only show English (en-*) and Chinese (zh-*) voices.
+  // Only show English / Chinese / Cantonese voices.
   const shown = voices.filter(isEnZh);
-  let defaultIdx = shown.findIndex(isDefaultVoice);
-  // group: English first, then Chinese
+  // group: English first, then Chinese/Cantonese
   const sorted = shown.slice().sort((a,b)=>{
-    const ea = (a.lang||"").toLowerCase().startsWith("en");
-    const eb = (b.lang||"").toLowerCase().startsWith("en");
-    return (ea===eb) ? 0 : (ea ? -1 : 1);
+    const ca = langClass(a); const cb = langClass(b);
+    if(ca !== cb) return ca - cb;        // 0 = English, 1 = zh/yue
+    return (a.name||"").localeCompare(b.name||"");
   });
-  sel.innerHTML = sorted.map((x,i) =>
-    '<option value="'+voices.indexOf(x)+'"'+(x===shown[defaultIdx] ? ' selected' : '')+'>'+
+  // default the dropdown to the English default voice (Karen), shown with ⭐
+  const defaultShown = shown.find(isDefaultVoice) || shown[0] || null;
+  sel.innerHTML = sorted.map((x) =>
+    '<option value="'+voices.indexOf(x)+'"'+(x===defaultShown ? ' selected' : '')+'>'+
     x.name + (isDefaultVoice(x) ? " ⭐" : "") + "  (" + x.lang + ")</option>").join("");
   sel.onchange = ()=>{ selectedVoice = voices[Number(sel.value)]; };
-  const selIdx = (defaultIdx>=0) ? shown[defaultIdx] : (shown[0]||null);
-  if(selIdx){ selectedVoice = selIdx; }
+  if(defaultShown){ selectedVoice = defaultShown; }
 }
 if(window.speechSynthesis){
   window.speechSynthesis.onvoiceschanged = loadVoices;
@@ -271,11 +295,16 @@ function speak(text, lang){
   try{
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = (lang === "zh") ? "zh-CN" : "en-AU";
+    // Pick the language-specific default voice:
+    //   Chinese items  -> Sinyi (yue-HK) / any zh|yue voice
+    //   English items  -> Karen (en-AU) / any en voice
+    const langKey = (lang === "zh" || lang === "yue") ? "zh" : "en";
+    u.lang = (langKey === "zh") ? "yue-HK" : "en-AU";
     u.rate = 0.85;
     u.pitch = 1.15;
     u.volume = 1.0;
-    if(selectedVoice) u.voice = selectedVoice;
+    const v = defaultVoiceFor(langKey);
+    if(v) u.voice = v;
     window.speechSynthesis.speak(u);
   }catch(e){ /* ignore */ }
 }
