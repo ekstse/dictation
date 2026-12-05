@@ -240,14 +240,27 @@ function chooseBestVoice(){
   if(v) return v;
   return voices[0];
 }
+function isEnZh(v){
+  const l = (v && v.lang || "").toLowerCase();
+  return l.startsWith("en") || l.startsWith("zh");
+}
 function buildVoiceList(sel){
   if(!sel) return;
-  let defaultIdx = voices.findIndex(isDefaultVoice);
-  sel.innerHTML = voices.map((x,i) =>
-    '<option value="'+i+'"'+(i===defaultIdx ? ' selected' : '')+'>'+ x.name +
-    (isDefaultVoice(x) ? " ⭐" : "") + "  (" + x.lang + ")</option>").join("");
+  // Only show English (en-*) and Chinese (zh-*) voices.
+  const shown = voices.filter(isEnZh);
+  let defaultIdx = shown.findIndex(isDefaultVoice);
+  // group: English first, then Chinese
+  const sorted = shown.slice().sort((a,b)=>{
+    const ea = (a.lang||"").toLowerCase().startsWith("en");
+    const eb = (b.lang||"").toLowerCase().startsWith("en");
+    return (ea===eb) ? 0 : (ea ? -1 : 1);
+  });
+  sel.innerHTML = sorted.map((x,i) =>
+    '<option value="'+voices.indexOf(x)+'"'+(x===shown[defaultIdx] ? ' selected' : '')+'>'+
+    x.name + (isDefaultVoice(x) ? " ⭐" : "") + "  (" + x.lang + ")</option>").join("");
   sel.onchange = ()=>{ selectedVoice = voices[Number(sel.value)]; };
-  sel.value = String(Math.max(0, defaultIdx));
+  const selIdx = (defaultIdx>=0) ? shown[defaultIdx] : (shown[0]||null);
+  if(selIdx){ selectedVoice = selIdx; }
 }
 if(window.speechSynthesis){
   window.speechSynthesis.onvoiceschanged = loadVoices;
